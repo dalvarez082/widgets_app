@@ -1,1 +1,11 @@
 include: package:flutter_lints/flutter.yaml
+
+linter:
+  rules:
+    # Estas tres reglas son las que activan el "Auto-Const"
+    - prefer_const_constructors
+    - prefer_const_literals_to_create_immutables
+    - prefer_const_declarations
+    
+    # Esta es muy recomendada para evitar errores de estado
+    - prefer_final_fields
