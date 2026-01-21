@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 
-final List<Color> colorList = [Colors.blue, Colors.amber, Colors.purpleAccent];
+final List<Color> colorList = [
+  const Color(0xFF6161FF),
+  Colors.amber,
+  Colors.purpleAccent,
+];
 
 class AppTheme {
   final int selectedColor;
