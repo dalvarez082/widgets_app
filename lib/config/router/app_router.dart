@@ -6,11 +6,20 @@ import '../../presentation/screen/screen.dart';
 final router = GoRouter(
   initialLocation: '/',
   routes: [
-    GoRoute(path: '/', builder: (context, state) => const HomeScreen()),
     GoRoute(
+      name: HomeScreen.name,
+      path: '/',
+      builder: (context, state) => const HomeScreen(),
+    ),
+    GoRoute(
+      name: ButtonsScreen.name,
       path: '/buttons',
       builder: (context, state) => const ButtonsScreen(),
     ),
-    GoRoute(path: '/cards', builder: (context, state) => const CardsScreen()),
+    GoRoute(
+      name: CardsScreen.name,
+      path: '/cards',
+      builder: (context, state) => const CardsScreen(),
+    ),
   ],
 );
