@@ -46,4 +46,12 @@ final List<MenuItems> appMenuItems = [
     builder: (context, state) => const ProgressScreen(),
     icon: Icons.refresh_rounded,
   ),
+  MenuItems(
+    title: 'SnackBar',
+    subTitle: 'SnackBar example',
+    link: '/snackbar',
+    name: 'snackbar_screen',
+    builder: (context, state) => const SnackbarScreen(),
+    icon: Icons.info_outline,
+  ),
 ];
