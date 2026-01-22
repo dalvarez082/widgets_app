@@ -20,7 +20,7 @@ class _HomeView extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    const List<MenuItems> menuItems = appMenuItems;
+    List<MenuItems> menuItems = appMenuItems;
     return ListView.builder(
       itemCount: menuItems.length,
       itemBuilder: (context, index) {

@@ -1,4 +1,5 @@
 import 'package:go_router/go_router.dart';
+import 'package:widgets_app/config/menu/menu_items.dart';
 
 import '../../presentation/screen/screen.dart';
 
@@ -11,15 +12,8 @@ final router = GoRouter(
       path: '/',
       builder: (context, state) => const HomeScreen(),
     ),
-    GoRoute(
-      name: ButtonsScreen.name,
-      path: '/buttons',
-      builder: (context, state) => const ButtonsScreen(),
-    ),
-    GoRoute(
-      name: CardsScreen.name,
-      path: '/cards',
-      builder: (context, state) => const CardsScreen(),
+    ...appMenuItems.map(
+      (r) => GoRoute(path: r.link, name: r.name, builder: r.builder),
     ),
   ],
 );
