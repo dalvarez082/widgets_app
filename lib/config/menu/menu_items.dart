@@ -54,4 +54,28 @@ final List<MenuItems> appMenuItems = [
     builder: (context, state) => const SnackbarScreen(),
     icon: Icons.info_outline,
   ),
+  MenuItems(
+    title: 'Animated',
+    subTitle: 'Animate example',
+    link: '/animated',
+    name: 'animated_screen',
+    builder: (context, state) => const AnimatedScreen(),
+    icon: Icons.check_box_outline_blank_rounded,
+  ),
+  MenuItems(
+    title: 'UI Control',
+    subTitle: 'Controls example',
+    link: '/control',
+    name: 'control_screen',
+    builder: (context, state) => const UiControlScreen(),
+    icon: Icons.local_convenience_store_outlined,
+  ),
+  MenuItems(
+    title: 'App tutorial',
+    subTitle: 'Tutorial  example',
+    link: '/tutorial',
+    name: 'tutorial_screen',
+    builder: (context, state) => const AppTutorialScreen(),
+    icon: Icons.screenshot_outlined,
+  ),
 ];
