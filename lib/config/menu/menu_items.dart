@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:go_router/go_router.dart';
+import 'package:widgets_app/presentation/screen/counter/counter_screen.dart';
+import 'package:widgets_app/presentation/screen/theme_changer/theme_changer_screen.dart';
 
 import '../../presentation/screen/screen.dart';
 
@@ -77,5 +79,29 @@ final List<MenuItems> appMenuItems = [
     name: 'tutorial_screen',
     builder: (context, state) => const AppTutorialScreen(),
     icon: Icons.screenshot_outlined,
+  ),
+  MenuItems(
+    title: 'Infinite Scroll',
+    subTitle: 'List infinite y refresh',
+    link: '/infinite',
+    name: 'infinite_screen',
+    builder: (context, state) => const InfiniteScrollScreen(),
+    icon: Icons.bathroom_outlined,
+  ),
+  MenuItems(
+    title: 'Counter Scroll',
+    subTitle: 'Counter scroll',
+    link: '/counter',
+    name: 'counter_screen',
+    builder: (context, state) => const CounterScreen(),
+    icon: Icons.six_k_outlined,
+  ),
+  MenuItems(
+    title: 'theme Scroll',
+    subTitle: 'theme selected',
+    link: '/theme',
+    name: 'theme_screen',
+    builder: (context, state) => const ThemeChangerScreen(),
+    icon: Icons.color_lens_outlined,
   ),
 ];

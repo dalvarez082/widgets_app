@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-final List<Color> colorList = [
+List<Color> colorList = [
   const Color(0xFF6161FF),
   Colors.amber,
   Colors.purpleAccent,
@@ -8,8 +8,9 @@ final List<Color> colorList = [
 
 class AppTheme {
   final int selectedColor;
+  final bool isDarkMode;
 
-  AppTheme({this.selectedColor = 0})
+  AppTheme({this.selectedColor = 0, required this.isDarkMode})
     : assert(
         selectedColor >= 0 && selectedColor < colorList.length,
         '  selected color must be gre',
@@ -17,6 +18,7 @@ class AppTheme {
 
   ThemeData getThemeData() => ThemeData(
     useMaterial3: true,
+    brightness: isDarkMode ? .dark : .light,
     colorSchemeSeed: colorList[selectedColor],
     appBarTheme: const AppBarTheme(centerTitle: true),
   );
