@@ -11,15 +11,13 @@ class MyApp extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final selectColorTheme = ref.watch(selectColorThemeProvider);
-    final isDarkMode = ref.watch(isDarkModeProvider);
+    // final selectColorTheme = ref.watch(selectColorThemeProvider);
+    // final isDarkMode = ref.watch(isDarkModeProvider);
+    final AppTheme appTheme = ref.watch(themeNotifierProvider);
 
     return MaterialApp.router(
       // themeMode: isDarkMode ? .dark : .light,
-      theme: AppTheme(
-        selectedColor: selectColorTheme,
-        isDarkMode: isDarkMode,
-      ).getThemeData(),
+      theme: appTheme.getThemeData(),
       debugShowCheckedModeBanner: false,
       routerConfig: router,
       title: 'Material App',

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:widgets_app/config/theme/app_theme.dart';
 import 'package:widgets_app/presentation/provider/theme_provider.dart';
 
 class ThemeChangerScreen extends ConsumerWidget {
@@ -7,7 +8,7 @@ class ThemeChangerScreen extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final bool isDark = ref.watch(isDarkModeProvider);
+    final bool isDark = ref.watch(themeNotifierProvider).isDarkMode;
     return Scaffold(
       appBar: AppBar(
         title: const Text('ThemeChanger Screen'),
@@ -15,7 +16,7 @@ class ThemeChangerScreen extends ConsumerWidget {
         actions: [
           IconButton(
             onPressed: () {
-              ref.read(isDarkModeProvider.notifier).update((state) => !state);
+              ref.read(themeNotifierProvider.notifier).toggleDarkMode();
             },
             icon: Icon(
               isDark ? Icons.light_mode_outlined : Icons.dark_mode_outlined,
@@ -34,12 +35,12 @@ class _ThemeChangerView extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final colors = ref.watch(colorsProvider);
-    final selectColorTheme = ref.watch(selectColorThemeProvider);
+    final AppTheme appTheme = ref.watch(themeNotifierProvider);
     return RadioGroup(
       onChanged: (value) {
-        ref.read(selectColorThemeProvider.notifier).state = value!;
+        ref.read(themeNotifierProvider.notifier).changerColorIndex(value!);
       },
-      groupValue: selectColorTheme,
+      groupValue: appTheme.selectedColor,
       child: ListView.builder(
         itemCount: colors.length,
         itemBuilder: (context, index) {
